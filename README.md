@@ -1,6 +1,6 @@
 # GlamifyMe - Salon Appointment Booking System
 
-[![CI](https://github.com/YOUR_GITHUB_USERNAME/glamifyme/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/glamifyme/actions)
+[![CI](https://github.com/kokila7623/glamifyme/actions/workflows/ci.yml/badge.svg)](https://github.com/kokila7623/glamifyme/actions)
 ![PHP](https://img.shields.io/badge/PHP-8.0%2B-777bb4)
 ![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-4479a1)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -58,7 +58,7 @@ and show them here:_
 
 ### Option A - Docker (easiest)
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/glamifyme.git
+git clone https://github.com/kokila7623/glamifyme.git
 cd glamifyme
 docker compose up --build
 ```
