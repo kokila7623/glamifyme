@@ -1,0 +1,5 @@
+# Apache settings (used by XAMPP / Docker). Hide dotfiles and keep directory listings off.
+Options -Indexes
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

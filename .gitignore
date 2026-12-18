@@ -1,0 +1,15 @@
+# Secrets - never commit these
+.env
+*.pem
+
+# Dependencies and build output
+vendor/
+node_modules/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+*.swp

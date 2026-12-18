@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: glamifydb
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_NAME: glamifydb
+      DB_USER: root
+      DB_PASS: root
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: CiAdmin12345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: pdo_mysql, mbstring
+      - name: Lint PHP files
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Unit tests
+        run: php tests/run.php
+      - name: Create database and starter data
+        run: php scripts/init_db.php
+      - name: End-to-end smoke tests
+        run: |
+          php -S 127.0.0.1:8099 -t public > server.log 2>&1 &
+          sleep 2
+          BASE=http://127.0.0.1:8099 ADMIN_USER=admin ADMIN_PASS=CiAdmin12345 bash tests/smoke.sh

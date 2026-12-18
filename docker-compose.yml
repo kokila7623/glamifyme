@@ -1,0 +1,30 @@
+# One-command local run:  docker compose up --build   ->  http://localhost:8080
+services:
+  web:
+    build: .
+    ports: ["8080:80"]
+    environment:
+      DB_HOST: db
+      DB_NAME: glamifydb
+      DB_USER: glamify
+      DB_PASS: glamify_local_pw
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin12345}   # local demo only - change it!
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: glamifydb
+      MYSQL_USER: glamify
+      MYSQL_PASSWORD: glamify_local_pw
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uglamify", "-pglamify_local_pw"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  dbdata:
